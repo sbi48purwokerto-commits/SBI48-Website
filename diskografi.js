@@ -98,7 +98,7 @@ const releasesData = [
   },
   {
     id: "a2", title: "Road to The Future", type: "ALBUM", date: "1 November 2023", sortDate: "2023-10-06",
-    cover: "Hanya_Lihat_Ke_Depan.png",
+    cover: "RTTF.png",
     tracks: [
       "Hanya Lihat Ke Depan (C: Endang Suhendar)", "Masa Depan yang Menyilaukan Mata", "Saatnya Kesempatan","So Long!",
       "Baby! Baby! Baby! (Passionate Prayer Version.)","Seventeen","Bersama Kamu, Pelangi, dan Mentari",
