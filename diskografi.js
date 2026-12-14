@@ -97,13 +97,12 @@ const releasesData = [
     ]
   },
   {
-    id: "a2", title: "Hanya Lihat Ke Depan", type: "ALBUM", date: "6 Oktober 2023", sortDate: "2023-10-06",
+    id: "a2", title: "Road to The Future", type: "ALBUM", date: "1 November 2023", sortDate: "2023-10-06",
     cover: "Hanya_Lihat_Ke_Depan.png",
     tracks: [
-      "Hanya Lihat Ke Depan (C: Endang Suhendar)", "Sentimental Train", "Labrador Retriever",
-      "Dirimu Melody (Kimi wa Melody)", "Flying Get", "109 (Marukyuu)",
-      "Bersama Kamu, Pelangi, dan Mentari (Kimi to Niji to Taiyou)", "Maafkan, Summer (Gomenne, Summer)",
-      "Luar Biasa! (Saikou Kayo)", "BINGO!", "Only Today"
+      "Hanya Lihat Ke Depan (C: Endang Suhendar)", "Masa Depan yang Menyilaukan Mata", "Saatnya Kesempatan","So Long!",
+      "Baby! Baby! Baby! (Passionate Prayer Version.)","Seventeen","Bersama Kamu, Pelangi, dan Mentari",
+      "Maafkan, Summer","Luar Biasa","Only Today","1!2!3!4! Yoroshiku","Tolong Ingatlah","Ponytail dan Shu-Shu"
     ]
   },
   {
