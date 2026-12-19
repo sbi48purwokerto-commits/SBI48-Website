@@ -28,16 +28,13 @@
     </a>
 
     <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteNav" aria-label="Buka navigasi">
-      <span></span>
-      <span></span>
+      <span></span><span></span>
     </button>
 
     <nav class="nav" id="siteNav" aria-label="Navigasi utama">
-      <!-- NEW: SPLASH LINK -->
       <a class="nav-link splash-link" href="index.html" aria-label="Kembali ke halaman splash">
         <span class="splash-icon">✦</span> SPLASH
       </a>
-      
       <a class="nav-link" href="home.html">HOME</a>
       <a class="nav-link is-active" href="members.html">MEMBERS</a>
       <a class="nav-link" href="history.html">HISTORY</a>
@@ -64,7 +61,6 @@
 
     <!-- FILTER & CONTROLS SECTION -->
     <section class="members-section section-wrap">
-      <!-- TEAM FILTER BUTTONS -->
       <div class="filter-row reveal" role="group" aria-label="Filter kategori member">
         <button class="filter-button is-selected" data-filter="ALL">ALL MEMBERS</button>
         <button class="filter-button" data-filter="SIII">TEAM SIII</button>
@@ -73,7 +69,6 @@
         <button class="filter-button" data-filter="GEN7">TRAINEE</button>
       </div>
 
-      <!-- GENERATION + SEARCH CONTROLS -->
       <div class="controls-row reveal">
         <div class="select-wrapper">
           <label for="genFilter">GENERASI</label>
@@ -120,7 +115,7 @@
     </section>
   </main>
 
-  <!-- MEMBER DETAIL MODAL -->
+  <!-- MEMBER DETAIL MODAL (REDESIGNED, NO JIKOSHOUKAI) -->
   <div class="modal-overlay" id="memberModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalName">
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-content">
@@ -138,31 +133,26 @@
             <span class="modal-gen" id="modalGen">Generation X</span>
           </div>
 
-          <!-- JIKOSHOUKAI SECTION -->
-          <div class="jiko-box">
-            <div class="jiko-label">✦ JIKOSHOUKAI ✦</div>
-            <p class="jiko-text" id="modalJiko">"..."</p>
-          </div>
-
+          <!-- AESTHETIC BIODATA GRID -->
           <div class="modal-stats">
             <div class="stat-item">
-              <span class="stat-label">DOB</span>
+              <span class="stat-label">DATE OF BIRTH</span>
               <span class="stat-value" id="modalDob">01 Jan 2000</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-label">MBTI</span>
+            <div class="stat-item highlight-item">
+              <span class="stat-label">MBTI TYPE</span>
               <span class="stat-value highlight-cyan" id="modalMbti">ENFP</span>
             </div>
             <div class="stat-item">
-              <span class="stat-label">Height</span>
+              <span class="stat-label">HEIGHT</span>
               <span class="stat-value" id="modalHeight">170 cm</span>
             </div>
             <div class="stat-item">
-              <span class="stat-label">Blood</span>
+              <span class="stat-label">BLOOD TYPE</span>
               <span class="stat-value" id="modalBlood">A</span>
             </div>
-            <div class="stat-item">
-              <span class="stat-label">Horoscope</span>
+            <div class="stat-item" style="grid-column: 1 / -1;">
+              <span class="stat-label">HOROSCOPE</span>
               <span class="stat-value" id="modalHoroscope">Aries</span>
             </div>
           </div>

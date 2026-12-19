@@ -111,7 +111,7 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
 }
 .filter-button:hover, .filter-button.is-selected { background: var(--cyan); border-color: var(--cyan); color: #06101b; transform: translateY(-2px); box-shadow: 0 5px 20px rgba(109,225,255,.2); }
 
-/* ===== NEW: CONTROLS ROW (Generation + Search) ===== */
+/* ===== CONTROLS ROW ===== */
 .controls-row {
   display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 0 auto 30px;
 }
@@ -148,49 +148,140 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
   display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px;
 }
 
-/* ===== MEMBER CARD ===== */
+/* ===== MEMBER CARD (UNIFORM & AESTHETIC) ===== */
 .member-card {
-  position: relative; background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 12px;
-  overflow: hidden; cursor: pointer; transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s;
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), 
+              border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
   transform-style: preserve-3d;
+  backdrop-filter: blur(4px);
 }
-.member-card:hover { border-color: rgba(109,225,255,.5); box-shadow: 0 15px 40px rgba(0,0,0,.4), 0 0 20px rgba(109,225,255,.1); }
+
+/* Gradient border effect on hover */
+.member-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.member-card:hover {
+  transform: translateY(-8px);
+  border-color: transparent;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(109, 225, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+}
+.member-card:hover::before { opacity: 1; }
+
 .card-image {
-  aspect-ratio: 3/4; position: relative; overflow: hidden; background: var(--bg2);
-  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.member-card:hover .card-image img { transform: scale(1.05); }
+
+/* Gradient overlay for smooth transition to text */
+.card-image::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(to top, var(--bg) 0%, rgba(8, 11, 24, 0.8) 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* INI KUNCINYA: object-fit: cover menjamin semua foto (termasuk Akbar) seragam dan tidak gepeng */
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
+  filter: brightness(0.9) contrast(1.05);
+}
+
+.member-card:hover .card-image img {
+  transform: scale(1.08);
+  filter: brightness(1.05) contrast(1.1);
+}
 
 /* ===== FALLBACK AVATAR ===== */
 .fallback-avatar {
-  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font: 900 3rem var(--display); color: rgba(255,255,255,.9); letter-spacing: -.05em;
-  background: linear-gradient(135deg, var(--bg2), #1a1f3a); position: relative;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font: 900 3.5rem var(--display); color: rgba(255,255,255,.85); letter-spacing: -.05em;
+  position: relative; z-index: 0;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.fallback-avatar::after {
-  content: ""; position: absolute; inset: 0; opacity: .3;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.15), transparent 60%);
-}
+.member-card:hover .fallback-avatar { transform: scale(1.05); }
+
+.team-siii .fallback-avatar { background: linear-gradient(135deg, #1a103c, #3a1c6e); }
+.team-biv .fallback-avatar { background: linear-gradient(135deg, #0a2a4a, #145a7a); }
+.team-i .fallback-avatar { background: linear-gradient(135deg, #4a102a, #7a1c4a); }
+.team-gen7 .fallback-avatar { background: linear-gradient(135deg, #2a2a10, #4a4a1c); }
+
 .fallback-avatar::before {
   content: "✦"; position: absolute; top: 10%; right: 15%; color: rgba(255,255,255,.2); font-size: 2rem;
   animation: twinkle 3s infinite;
 }
 @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(1); } 50% { opacity: .6; transform: scale(1.2); } }
 
-.team-siii .fallback-avatar { background: linear-gradient(135deg, #2a1b5e, #4a2c8a); }
-.team-biv .fallback-avatar { background: linear-gradient(135deg, #0f3a5e, #1c6a8a); }
-.team-i .fallback-avatar { background: linear-gradient(135deg, #5e1b3a, #8a2c5a); }
-.team-gen7 .fallback-avatar { background: linear-gradient(135deg, #3a3a1b, #5e5e2c); }
-
-.card-info { padding: 16px; position: relative; z-index: 2; background: rgba(8,11,24,.9); }
-.card-team {
-  font-size: .55rem; font-weight: 900; letter-spacing: .15em; color: var(--cyan); margin-bottom: 6px;
-  display: inline-block; padding: 3px 8px; background: rgba(109,225,255,.1); border-radius: 4px;
+/* ===== CARD INFO ===== */
+.card-info {
+  padding: 20px; position: relative; z-index: 2;
+  background: linear-gradient(to top, rgba(8, 11, 24, 0.98) 0%, rgba(8, 11, 24, 0.85) 100%);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
-.card-name { font: 800 1.1rem var(--display); letter-spacing: -.02em; margin: 0 0 8px; line-height: 1.2; }
-.card-meta { display: flex; justify-content: space-between; font-size: .65rem; color: var(--muted); }
-.card-meta span { display: flex; align-items: center; gap: 4px; }
+
+.card-team {
+  font-size: 0.6rem; font-weight: 900; letter-spacing: 0.15em; color: var(--cyan);
+  margin-bottom: 8px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; background: rgba(109, 225, 255, 0.08);
+  border: 1px solid rgba(109, 225, 255, 0.15); border-radius: 6px;
+  transition: all 0.3s ease;
+}
+.member-card:hover .card-team {
+  background: rgba(109, 225, 255, 0.15); border-color: rgba(109, 225, 255, 0.4);
+  box-shadow: 0 0 15px rgba(109, 225, 255, 0.2);
+}
+.card-team::before {
+  content: ""; display: block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.8); } }
+
+.card-name {
+  font: 800 1.15rem var(--display); letter-spacing: -0.02em; margin: 0 0 10px; line-height: 1.2;
+  color: var(--white); transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.member-card:hover .card-name { color: var(--cyan); text-shadow: 0 0 20px rgba(109, 225, 255, 0.3); }
+
+.card-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.7rem; color: var(--muted); font-weight: 600; letter-spacing: 0.05em;
+}
+.card-meta span { display: flex; align-items: center; gap: 6px; }
+.card-meta span::before { content: "✦"; font-size: 0.6rem; color: var(--violet); opacity: 0.7; }
 
 /* ===== EMPTY STATE ===== */
 .empty-state { text-align: center; padding: 60px 20px; }
@@ -198,7 +289,7 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
 .empty-state h3 { font: 800 1.8rem var(--display); margin-bottom: 10px; }
 .empty-state p { color: var(--muted); }
 
-/* ===== MODAL ===== */
+/* ===== MODAL (REDESIGNED FOR AESTHETIC BIODATA) ===== */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
   opacity: 0; pointer-events: none; transition: opacity .3s ease;
@@ -223,7 +314,7 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
 .modal-body { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0; }
 .modal-visual { position: relative; background: var(--bg2); min-height: 400px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .modal-image-wrapper { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-.modal-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.modal-image-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .modal-image-wrapper .fallback-avatar { font-size: 5rem; }
 .modal-team-badge {
   position: absolute; bottom: 20px; left: 20px; padding: 8px 16px; background: var(--cyan); color: #06101b;
@@ -231,48 +322,44 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
 }
 
 .modal-info { padding: 40px; display: flex; flex-direction: column; }
-.modal-header { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.modal-header { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
 .modal-header h2 { font: 900 2.2rem var(--display); letter-spacing: -.03em; margin: 0 0 6px; }
 .modal-gen { font-size: .7rem; font-weight: 800; letter-spacing: .15em; color: var(--violet); }
 
-/* ===== JIKOSHOUKAI BOX (NEW) ===== */
-.jiko-box {
-  position: relative; padding: 20px; margin-bottom: 25px; border-radius: 12px;
-  background: linear-gradient(135deg, rgba(155,123,255,.1), rgba(109,225,255,.08));
-  border: 1px solid rgba(155,123,255,.3); overflow: hidden;
+/* AESTHETIC BIODATA GRID */
+.modal-stats { 
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 30px; 
 }
-.jiko-box::before {
-  content: ""; position: absolute; top: -50%; right: -50%; width: 150px; height: 150px;
-  background: radial-gradient(circle, rgba(255,121,200,.15), transparent 70%); pointer-events: none;
+.stat-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: all 0.3s ease;
 }
-.jiko-label {
-  font: 900 .65rem var(--display); letter-spacing: .2em; color: var(--pink); margin-bottom: 10px;
-  display: flex; align-items: center; gap: 8px;
+.stat-item:hover {
+  background: rgba(109, 225, 255, 0.05);
+  border-color: rgba(109, 225, 255, 0.3);
+  transform: translateY(-2px);
 }
-.jiko-label::before, .jiko-label::after {
-  content: ""; flex: 0 0 20px; height: 1px; background: linear-gradient(90deg, transparent, var(--pink));
+.stat-item.highlight-item {
+  background: rgba(109, 225, 255, 0.08);
+  border-color: rgba(109, 225, 255, 0.2);
 }
-.jiko-label::after { background: linear-gradient(90deg, var(--pink), transparent); }
-.jiko-text {
-  font: 500 .95rem/1.6 var(--body); color: #e0e4f5; font-style: italic; position: relative; z-index: 1;
-  padding-left: 18px; border-left: 3px solid var(--cyan);
-}
-
-.modal-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 25px; }
-.stat-item { display: flex; flex-direction: column; gap: 6px; }
 .stat-label { font-size: .6rem; font-weight: 800; letter-spacing: .15em; color: var(--muted); }
-.stat-value { font: 700 1.05rem var(--display); color: white; }
+.stat-value { font: 700 1.1rem var(--display); color: white; }
 .highlight-cyan { color: var(--cyan); }
 
-.modal-socials { display: flex; gap: 12px; }
+.modal-socials { display: flex; gap: 12px; margin-top: auto; }
 .social-link {
-  display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
-  font-size: .72rem; font-weight: 700; color: var(--muted); transition: .2s;
+  display: flex; align-items: center; gap: 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: .75rem; font-weight: 700; color: var(--muted); transition: .2s;
 }
 .social-link:hover { border-color: var(--cyan); color: white; background: rgba(109,225,255,.05); }
-.social-icon { font-size: 1rem; }
+.social-icon { font-size: 1.1rem; }
 
-/* ===== MODAL NAVIGATION (NEW) ===== */
+/* ===== MODAL NAVIGATION ===== */
 .modal-nav {
   display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
   padding: 16px 20px; border-top: 1px solid var(--line); background: rgba(0,0,0,.2);
@@ -363,24 +450,16 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
   .modal-counter { padding: 8px 18px; font-size: 1.1rem; }
 }
 
-/* ... (Pertahankan semua CSS dasar dari sebelumnya) ... */
-
-/* ===== NEW: SPLASH LINK IN HEADER ===== */
+/* ===== SPLASH LINK ===== */
 .splash-link {
   display: flex; align-items: center; gap: 6px;
   font-size: .6rem !important; color: var(--violet) !important;
   border: 1px solid rgba(155,123,255,.3); padding: 6px 12px; border-radius: 20px;
-  transition: all .3s ease; margin-right: 10px; /* Sedikit jarak dari menu lain */
+  transition: all .3s ease; margin-right: 10px;
 }
 .splash-link:hover {
   background: rgba(155,123,255,.1); border-color: var(--violet); color: white !important;
   transform: translateY(-1px); box-shadow: 0 4px 15px rgba(155,123,255,.2);
 }
-.splash-icon { 
-  font-size: .7rem; 
-  display: inline-block;
-  animation: spin 4s linear infinite; 
-}
+.splash-icon { font-size: .7rem; display: inline-block; animation: spin 4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-/* ... (Sisanya tetap sama) ... */

@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Library untuk membaca CSV dengan mudah dan aman -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   
   <link rel="stylesheet" href="schedule.css">
@@ -31,7 +30,6 @@
     </a>
 
     <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteNav" aria-label="Buka navigasi">
-      <span></span>
       <span></span>
       <span></span>
     </button>
@@ -70,21 +68,17 @@
 
     <!-- FILTER & GRID SECTION -->
     <section class="schedule-section section-wrap">
-      <!-- FILTER TIPE -->
       <div class="filter-row reveal" role="group" aria-label="Filter kategori jadwal">
         <button class="filter-button is-selected" data-filter="ALL">ALL SHOWS</button>
         <button class="filter-button" data-filter="Theater Show">THEATER SHOW</button>
         <button class="filter-button" data-filter="Event">SPECIAL EVENT</button>
       </div>
 
-      <!-- FILTER TAHUN & BULAN -->
       <div class="date-filter-row reveal">
         <div class="date-filter-wrapper">
           <label for="yearFilter">TAHUN</label>
           <div class="select-shell">
-            <select id="yearFilter" aria-label="Filter tahun">
-              <!-- Opsi tahun akan diisi otomatis oleh JavaScript -->
-            </select>
+            <select id="yearFilter" aria-label="Filter tahun"></select>
             <span class="select-arrow">▼</span>
           </div>
         </div>
@@ -140,8 +134,8 @@
           <h2 id="modalEventName">Nama Event</h2>
           <div class="modal-meta">
             <span class="meta-item">📅 <span id="modalDate">Date</span></span>
-            <span class="meta-item"> <span id="modalTime">Time</span></span>
-            <span class="meta-item"> <span id="modalLocation">Location</span></span>
+            <span class="meta-item">🕒 <span id="modalTime">Time</span></span>
+            <span class="meta-item">📍 <span id="modalLocation">Location</span></span>
             <span class="meta-item">👥 <span id="modalTeam">Team</span></span>
           </div>
         </div>
